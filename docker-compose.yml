@@ -12,3 +12,13 @@ services:
       - ./homeassistant:/config
     environment:
       - TZ=Europe/Copenhagen
+
+  matter-server:
+    container_name: matter-server
+    image: ghcr.io/home-assistant-libs/python-matter-server:stable
+    restart: unless-stopped
+    network_mode: host          # needs host net for IPv6 + mDNS commissioning of Matter devices
+    volumes:
+      - ./matter-server:/data   # commissioning done from the phone; no Bluetooth on the server
+    environment:
+      - TZ=Europe/Copenhagen
