@@ -1,0 +1,14 @@
+services:
+  homeassistant:
+    container_name: homeassistant
+    image: ghcr.io/home-assistant/home-assistant:stable
+    restart: unless-stopped
+    network_mode: host          # needed for mDNS discovery (auto-finds WLED on the LAN)
+    privileged: true
+    cap_add:                    # Bluetooth adapter management (auto-recovery of the BT adapter)
+      - NET_ADMIN               #   manage network/adapter state
+      - NET_RAW                 #   raw sockets for Bluetooth (HCI) access
+    volumes:
+      - ./homeassistant:/config
+    environment:
+      - TZ=Europe/Copenhagen
